@@ -1,0 +1,472 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:             #c9d6e8;
+  --card:           #e8edf5;
+  --card2:          #d4ddf0;
+  --blue:           #5b87c5;
+  --blue-dark:      #3d6aa0;
+  --blue-light:     #a8c0e0;
+  --text:           #1a2a3a;
+  --text2:          #4a6080;
+  --present:        #2e7d32;
+  --absent:         #c62828;
+  --sidebar:        #b8cbde;
+  --sidebar-active: #d4ddf0;
+  --radius:         14px;
+  --shadow:         0 4px 20px rgba(0,0,0,.12);
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--text);
+}
+
+.hidden { display: none !important; }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  background: var(--blue-dark); color: #fff;
+  padding: 12px 20px; border-radius: 10px;
+  font-weight: 700; font-size: .9rem;
+  transform: translateY(60px); opacity: 0;
+  transition: all .35s ease; pointer-events: none;
+  box-shadow: var(--shadow);
+}
+.toast.show            { transform: translateY(0); opacity: 1; }
+.toast.toast-success   { background: var(--present); }
+.toast.toast-error     { background: var(--absent); }
+
+/* ── Role Page ── */
+#page-role {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 100vh; padding: 20px;
+}
+.role-card {
+  background: var(--card); border-radius: var(--radius);
+  padding: 50px 40px; text-align: center;
+  box-shadow: var(--shadow); max-width: 480px; width: 100%;
+}
+.role-card .logo { font-size: 4rem; margin-bottom: 10px; }
+.role-card h1    { font-size: 1.8rem; font-weight: 900; margin-bottom: 6px; }
+.role-card p     { color: var(--text2); margin-bottom: 36px; font-weight: 600; }
+.role-buttons    { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+
+.role-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Nunito', sans-serif; transition: transform .2s;
+}
+.role-btn:hover          { transform: translateY(-4px); }
+.role-btn .icon {
+  width: 100px; height: 100px;
+  background: var(--card2); border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; box-shadow: var(--shadow); transition: background .2s;
+}
+.role-btn:hover .icon    { background: var(--blue-light); }
+.role-btn span           { font-weight: 900; font-size: 1rem; letter-spacing: 1px; }
+
+/* ── Auth Pages ── */
+.auth-page {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 100vh; padding: 20px;
+}
+.auth-card {
+  background: var(--card); border-radius: var(--radius);
+  padding: 40px 36px; box-shadow: var(--shadow);
+  width: 100%; max-width: 440px;
+}
+.auth-card .auth-logo { text-align: center; font-size: 3rem; margin-bottom: 8px; }
+.auth-card h2         { text-align: center; font-weight: 900; font-size: 1.5rem; margin-bottom: 4px; }
+.auth-card .auth-sub  { text-align: center; color: var(--text2); font-weight: 600; margin-bottom: 24px; }
+
+.input-group {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card2); border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 14px;
+}
+.input-group span       { font-size: 1.2rem; }
+.input-group input {
+  border: none; background: none; outline: none; flex: 1;
+  font-family: 'Nunito', sans-serif; font-size: .95rem;
+  font-weight: 600; color: var(--text);
+}
+.input-group input::placeholder { color: #8a9bb0; }
+
+.btn-primary {
+  width: 100%; padding: 14px;
+  background: var(--blue); color: #fff;
+  border: none; border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem; font-weight: 900; letter-spacing: 1px;
+  cursor: pointer; transition: background .2s, transform .1s; margin-top: 4px;
+}
+.btn-primary:hover    { background: var(--blue-dark); transform: translateY(-1px); }
+.auth-link            { text-align: center; margin-top: 14px; }
+.auth-link a          { color: var(--blue); font-weight: 700; cursor: pointer; text-decoration: none; }
+.auth-link a:hover    { text-decoration: underline; }
+
+/* ── Dashboard Layout ── */
+.dash-layout   { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 220px; flex-shrink: 0;
+  background: var(--sidebar); padding: 20px 0;
+  display: flex; flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0,0,0,.08);
+}
+.sidebar .brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 20px 24px;
+}
+.sidebar .brand .bicon { font-size: 2rem; }
+.sidebar .brand .bname {
+  font-weight: 900; font-size: .85rem;
+  line-height: 1.2; letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 20px; cursor: pointer;
+  font-weight: 700; font-size: .9rem;
+  transition: background .15s; color: var(--text);
+  border: none; background: none; width: 100%;
+  text-align: left; font-family: 'Nunito', sans-serif;
+}
+.nav-item:hover,
+.nav-item.active  { background: var(--sidebar-active); }
+.nav-item .ni     { font-size: 1.2rem; }
+.nav-logout       { margin-top: auto; color: var(--absent); }
+
+/* ── Main Content ── */
+.main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 28px; background: var(--card2);
+  font-weight: 900; font-size: 1.1rem;
+  border-bottom: 2px solid var(--blue-light);
+}
+.topbar .user-ico {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--blue); display: flex;
+  align-items: center; justify-content: center;
+  color: #fff; font-size: 1.1rem; cursor: pointer;
+}
+.page-body { padding: 28px; overflow-y: auto; flex: 1; }
+
+/* ── Stat Cards ── */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px; margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--blue); border-radius: var(--radius);
+  padding: 20px; text-align: center;
+  color: #fff; box-shadow: var(--shadow);
+}
+.stat-card .sico   { font-size: 2rem; margin-bottom: 8px; }
+.stat-card .slabel { font-size: .75rem; font-weight: 800; letter-spacing: 1px; opacity: .9; }
+.stat-card .svalue { font-size: 2rem; font-weight: 900; }
+
+/* ── Tables ── */
+.section-title { font-weight: 900; font-size: 1.1rem; margin-bottom: 14px; letter-spacing: .5px; }
+.table-wrap {
+  background: var(--blue-light); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow);
+}
+table             { width: 100%; border-collapse: collapse; }
+thead tr          { background: var(--blue); color: #fff; }
+thead th          { padding: 13px 16px; text-align: left; font-weight: 800; font-size: .85rem; letter-spacing: .5px; }
+tbody tr          { border-bottom: 2px solid var(--blue); }
+tbody tr:last-child { border-bottom: none; }
+tbody td          { padding: 13px 16px; font-weight: 600; font-size: .9rem; }
+tbody tr:hover    { background: rgba(91,135,197,.12); }
+.status-present   { color: var(--present); font-weight: 800; }
+.status-absent    { color: var(--absent);  font-weight: 800; }
+
+/* ── Attendance Form ── */
+.att-form-top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.att-form-top label { font-weight: 800; }
+.att-form-top input {
+  border: none; background: var(--card2); border-radius: 8px;
+  padding: 10px 14px; font-family: 'Nunito', sans-serif;
+  font-weight: 700; font-size: .95rem; outline: none;
+}
+.att-row {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--card2); border-radius: 10px;
+  padding: 12px 16px; margin-bottom: 10px;
+}
+.att-row span       { font-weight: 700; }
+.att-row small      { color: var(--text2); font-weight: 600; }
+.att-toggle         { display: flex; gap: 16px; }
+.att-toggle label   { display: flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; }
+
+/* ── Profile ── */
+.profile-wrap   { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+.profile-photo  { text-align: center; }
+.profile-avatar {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: var(--blue-light); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 4rem; margin-bottom: 12px;
+}
+.btn-change-photo {
+  background: var(--blue); color: #fff; border: none;
+  padding: 8px 18px; border-radius: 20px;
+  font-family: 'Nunito', sans-serif; font-weight: 700; cursor: pointer;
+}
+.profile-fields      { flex: 1; min-width: 260px; }
+.field-row           { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.field-row label     { width: 110px; font-weight: 800; flex-shrink: 0; }
+.field-row input {
+  flex: 1; border: 1.5px solid var(--blue-light); border-radius: 8px;
+  padding: 10px 12px; font-family: 'Nunito', sans-serif;
+  font-weight: 600; font-size: .95rem; background: var(--card2); outline: none;
+}
+.btn-update {
+  background: var(--blue); color: #fff; border: none;
+  padding: 12px 28px; border-radius: 20px;
+  font-family: 'Nunito', sans-serif; font-weight: 800;
+  font-size: 1rem; cursor: pointer; margin-top: 8px; transition: background .2s;
+}
+.btn-update:hover  { background: var(--blue-dark); }
+.profile-badge {
+  background: var(--blue); color: #fff;
+  padding: 8px 22px; border-radius: 20px;
+  font-weight: 800; font-size: 1rem;
+  margin-bottom: 24px; display: inline-block;
+}
+
+/* ── Students Page ── */
+.students-topbar {
+  display: flex; align-items: center;
+  margin-bottom: 16px; gap: 12px; flex-wrap: wrap;
+}
+.search-input {
+  flex: 1; max-width: 400px; padding: 11px 16px;
+  border: none; border-radius: 20px; background: var(--card2);
+  font-family: 'Nunito', sans-serif; font-size: .95rem;
+  font-weight: 600; color: var(--text); outline: none;
+  box-shadow: var(--shadow);
+}
+.search-input::placeholder { color: var(--text2); }
+
+.btn-add-student {
+  background: var(--blue); color: #fff; border: none;
+  padding: 9px 18px; border-radius: 8px;
+  font-family: 'Nunito', sans-serif; font-weight: 800;
+  font-size: .9rem; cursor: pointer; white-space: nowrap;
+  transition: background .2s;
+}
+.btn-add-student:hover { background: var(--blue-dark); }
+
+.btn-danger {
+  background: var(--absent); color: #fff; border: none;
+  padding: 6px 14px; border-radius: 8px;
+  font-family: 'Nunito', sans-serif; font-weight: 700;
+  font-size: .85rem; cursor: pointer;
+  transition: opacity .2s;
+}
+.btn-danger:hover { opacity: .85; }
+
+/* ── Add Student Modal ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal-card {
+  background: var(--card); border-radius: var(--radius);
+  padding: 0; width: 100%; max-width: 440px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.25);
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px; background: var(--blue); border-radius: var(--radius) var(--radius) 0 0;
+  color: #fff; font-weight: 900; font-size: 1rem; letter-spacing: .5px;
+}
+.modal-close {
+  background: none; border: none; color: #fff;
+  font-size: 1.2rem; cursor: pointer; line-height: 1;
+  padding: 0 4px;
+}
+.modal-body { padding: 24px; }
+.modal-body .input-group { margin-bottom: 12px; }
+.modal-body .btn-primary { margin-top: 8px; }
+
+/* ── Reports Page filters ── */
+.report-filters {
+  display: flex; align-items: flex-end; gap: 14px;
+  flex-wrap: wrap; margin-bottom: 24px;
+  background: var(--card2); padding: 18px 20px;
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.filter-group {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.filter-group label {
+  font-size: .75rem; font-weight: 800;
+  letter-spacing: .5px; color: var(--text2);
+}
+.filter-select, .filter-input {
+  border: none; background: var(--card); border-radius: 8px;
+  padding: 9px 12px; font-family: 'Nunito', sans-serif;
+  font-weight: 700; font-size: .9rem; outline: none;
+  cursor: pointer; min-width: 130px;
+}
+.btn-generate {
+  background: var(--blue); color: #fff; border: none;
+  padding: 10px 20px; border-radius: 8px;
+  font-family: 'Nunito', sans-serif; font-weight: 800;
+  font-size: .9rem; cursor: pointer; white-space: nowrap;
+  transition: background .2s; align-self: flex-end;
+}
+.btn-generate:hover { background: var(--blue-dark); }
+
+/* ── Export buttons ── */
+.export-btns {
+  display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap;
+}
+.btn-export {
+  background: var(--blue); color: #fff; border: none;
+  padding: 11px 24px; border-radius: 8px;
+  font-family: 'Nunito', sans-serif; font-weight: 800;
+  font-size: .9rem; cursor: pointer; letter-spacing: .5px;
+  transition: background .2s;
+}
+.btn-export:hover        { background: var(--blue-dark); }
+.btn-export-jpg          { background: var(--blue-dark); }
+.btn-export-jpg:hover    { background: #2c4f70; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .sidebar { width: 60px; }
+  .sidebar .brand .bname, .nav-item span { display: none; }
+  .nav-item  { justify-content: center; padding: 14px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   📱 MOBILE RESPONSIVE STYLES (For screens under 768px wide)
+   ══════════════════════════════════════════════════════════════ */
+@media screen and (max-width: 768px) {
+  
+  /* 1. Stack the Sidebar and Main Content vertically */
+  .dash-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* 2. Turn the sidebar into a compact top/bottom navigation bar */
+  .sidebar {
+    width: 100% !important;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row !important; /* Row layout for phone top bar */
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    border-right: none;
+    border-bottom: 2px solid rgba(0,0,0,0.05);
+  }
+
+  /* Shrink the brand logo area slightly to save screen space */
+  .sidebar .brand {
+    margin-bottom: 0 !important;
+    padding: 5px;
+  }
+  .sidebar .brand .bname {
+    display: none; /* Hide text name, just show the icon on small screens */
+  }
+
+  /* Make navigation items sit next to each other */
+  .sidebar .nav-item {
+    width: auto !important;
+    margin: 2px !important;
+    padding: 8px 12px !important;
+    font-size: 12px;
+  }
+  
+  /* Hide text labels on super tiny nav items if screen gets squeezed */
+  .sidebar .nav-item span:not(.ni) {
+    display: none; 
+  }
+
+  /* 3. Main Content panel adjustment */
+  .main-content {
+    padding: 15px !important;
+  }
+
+  .topbar {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    padding-bottom: 15px;
+  }
+
+  /* 4. Turn the 4-column Stats Grid into 2 columns on mobile */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .stat-card {
+    padding: 15px !important;
+  }
+
+  /* 5. Clean up Auth/Login cards for smaller viewports */
+  .auth-card, .role-card {
+    width: 90% !important;
+    max-width: 360px;
+    padding: 20px !important;
+    margin: 10px auto;
+  }
+
+  .role-buttons {
+    flex-direction: column !important;
+    gap: 12px;
+  }
+
+  .role-btn {
+    width: 100% !important;
+  }
+
+  /* 6. Form control wrap fixes */
+  .att-form-top {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px;
+  }
+  
+  .att-form-top button {
+    width: 100% !important;
+  }
+
+  .report-filters {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .filter-group {
+    width: 100% !important;
+  }
+
+  /* 7. Allow tables to scroll sideways if text cuts off */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+

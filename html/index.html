@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Student Attendance Management System</title>
+</head>
+<body>
+
+<!-- ══ ROLE SELECTION ══════════════════════════════════════════ -->
+<div id="page-role">
+  <div class="role-card">
+    <div class="logo">🎓</div>
+    <h1>Student Attendance<br>Management System</h1>
+    <p>Please Select Your Role</p>
+    <div class="role-buttons">
+      <button class="role-btn" onclick="selectRole('lecturer')">
+        <div class="icon">👨‍🏫</div><span>LECTURER</span>
+      </button>
+      <button class="role-btn" onclick="selectRole('student')">
+        <div class="icon">🎓</div><span>STUDENT</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LOGIN ═══════════════════════════════════════════════════ -->
+<div id="page-login" class="auth-page hidden">
+  <div class="auth-card">
+    <div class="auth-logo">🎓</div>
+    <h2>Student Attendance<br>Management System</h2>
+    <p class="auth-sub" id="login-role-label">Login to your account</p>
+    <div class="input-group"><span>👤</span><input id="login-email" type="email" placeholder="Email"/></div>
+    <div class="input-group"><span>🔒</span><input id="login-pass"  type="password" placeholder="Password"/></div>
+    <button class="btn-primary" id="btn-login">LOGIN</button>
+    <div class="auth-link"><a id="link-to-register">Don't have an account?</a></div>
+    <div class="auth-link" style="margin-top:6px"><a id="link-back-role-login">← Back to Role Select</a></div>
+  </div>
+</div>
+
+<!-- ══ LECTURER REGISTER ════════════════════════════════════════ -->
+<div id="page-register-lecturer" class="auth-page hidden">
+  <div class="auth-card">
+    <div class="auth-logo">👨‍🏫</div>
+    <h2>LECTURER REGISTER</h2>
+    <p class="auth-sub">Create a new lecturer account</p>
+    <div class="input-group"><span>👤</span><input id="rl-name"    type="text"     placeholder="Full Name"/></div>
+    <div class="input-group"><span>✉️</span><input id="rl-email"   type="email"    placeholder="Email"/></div>
+    <div class="input-group"><span>🪪</span><input id="rl-staffid" type="text"     placeholder="Staff ID"/></div>
+    <div class="input-group"><span>🔒</span><input id="rl-pass"    type="password" placeholder="Password"/></div>
+    <div class="input-group"><span>🔒</span><input id="rl-conf"    type="password" placeholder="Confirm Password"/></div>
+    <button class="btn-primary" id="btn-register-lecturer">REGISTER</button>
+    <div class="auth-link"><a id="link-back-login-l">Already Have An Account?</a></div>
+  </div>
+</div>
+
+<!-- ══ STUDENT REGISTER ═════════════════════════════════════════ -->
+<div id="page-register-student" class="auth-page hidden">
+  <div class="auth-card">
+    <div class="auth-logo">🎓</div>
+    <h2>STUDENT REGISTER</h2>
+    <p class="auth-sub">Create a new student account</p>
+    <div class="input-group"><span>👤</span><input id="rs-name"      type="text"     placeholder="Full Name"/></div>
+    <div class="input-group"><span>✉️</span><input id="rs-email"     type="email"    placeholder="Email"/></div>
+    <div class="input-group"><span>🪪</span><input id="rs-studentid" type="text"     placeholder="Student ID"/></div>
+    <div class="input-group"><span>🔒</span><input id="rs-pass"      type="password" placeholder="Password"/></div>
+    <div class="input-group"><span>🔒</span><input id="rs-conf"      type="password" placeholder="Confirm Password"/></div>
+    <button class="btn-primary" id="btn-register-student">REGISTER</button>
+    <div class="auth-link"><a id="link-back-login-s">Already Have An Account?</a></div>
+  </div>
+</div>
+
+<!-- ══ LECTURER DASHBOARD ═══════════════════════════════════════ -->
+<div id="page-lecturer-dashboard" class="dash-layout hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="bicon">🎓</div><div class="bname">Attendance<br>System</div></div>
+    <button class="nav-item active" id="lnav-dashboard"><span class="ni">🏠</span><span>DASHBOARD</span></button>
+    <button class="nav-item" id="lnav-students">        <span class="ni">👥</span><span>STUDENTS</span></button>
+    <button class="nav-item" id="lnav-attendance">      <span class="ni">📋</span><span>ATTENDANCE</span></button>
+    <button class="nav-item" id="lnav-reports">         <span class="ni">📊</span><span>REPORTS</span></button>
+    <button class="nav-item" id="lnav-profile">         <span class="ni">👤</span><span>PROFILE</span></button>
+    <button class="nav-item nav-logout btn-logout">     <span class="ni">🚪</span><span>LOGOUT</span></button>
+  </aside>
+  <div class="main-content">
+    <div class="topbar"><span>DASHBOARD</span><span id="lec-welcome">WELCOME, LECTURER</span><div class="user-ico">👤</div></div>
+    <div class="page-body">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="sico">👥</div><div class="slabel">TOTAL STUDENTS</div><div class="svalue" id="stat-total">0</div></div>
+        <div class="stat-card"><div class="sico">📅</div><div class="slabel">PRESENT TODAY</div><div class="svalue" id="stat-present">0</div></div>
+        <div class="stat-card"><div class="sico">📅</div><div class="slabel">ABSENT TODAY</div><div class="svalue" id="stat-absent">0</div></div>
+        <div class="stat-card"><div class="sico">%</div> <div class="slabel">ATTENDANCE (%)</div><div class="svalue" id="stat-pct">0%</div></div>
+      </div>
+      <div class="section-title">RECENT ATTENDANCE</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>DATE</th>
+                <th>CLASS</th>
+                <th>PRESENT</th>
+                <th>ABSENT</th>
+                <th>ATTENDANCE (%)</th>
+              </tr>
+            </thead>
+            <tbody id="recent-att-body"></tbody>
+          </table>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LECTURER > STUDENTS ══════════════════════════════════════ -->
+<div id="page-lecturer-students" class="dash-layout hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="bicon">🎓</div><div class="bname">Attendance<br>System</div></div>
+    <button class="nav-item" id="lnav-dashboard2">  <span class="ni">🏠</span><span>DASHBOARD</span></button>
+    <button class="nav-item active">                <span class="ni">👥</span><span>STUDENTS</span></button>
+    <button class="nav-item" id="lnav-attendance2"> <span class="ni">📋</span><span>ATTENDANCE</span></button>
+    <button class="nav-item" id="lnav-reports2">    <span class="ni">📊</span><span>REPORTS</span></button>
+    <button class="nav-item" id="lnav-profile2">    <span class="ni">👤</span><span>PROFILE</span></button>
+    <button class="nav-item nav-logout btn-logout"> <span class="ni">🚪</span><span>LOGOUT</span></button>
+  </aside>
+  <div class="main-content">
+    <div class="topbar">
+      <span>STUDENTS</span>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="btn-add-student" id="btn-open-add-student">+ ADD STUDENT</button>
+        <div class="user-ico">👤</div>
+      </div>
+    </div>
+    <div class="page-body">
+      <div class="students-topbar">
+        <input id="student-search" type="text" placeholder="🔍  Search by name, ID or email..." class="search-input"/>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>NAME</th><th>EMAIL</th><th>ACTION</th></tr></thead>
+          <tbody id="students-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LECTURER > TAKE ATTENDANCE ══════════════════════════════ -->
+<div id="page-lecturer-attendance" class="dash-layout hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="bicon">🎓</div><div class="bname">Attendance<br>System</div></div>
+    <button class="nav-item" id="lnav-dashboard3">  <span class="ni">🏠</span><span>DASHBOARD</span></button>
+    <button class="nav-item" id="lnav-students3">   <span class="ni">👥</span><span>STUDENTS</span></button>
+    <button class="nav-item active">                <span class="ni">📋</span><span>ATTENDANCE</span></button>
+    <button class="nav-item" id="lnav-reports3">    <span class="ni">📊</span><span>REPORTS</span></button>
+    <button class="nav-item" id="lnav-profile3">    <span class="ni">👤</span><span>PROFILE</span></button>
+    <button class="nav-item nav-logout btn-logout"> <span class="ni">🚪</span><span>LOGOUT</span></button>
+  </aside>
+  <div class="main-content">
+    <div class="topbar"><span>TAKE ATTENDANCE</span><div class="user-ico">👤</div></div>
+    <div class="page-body">
+      <div class="att-form-top">
+        <label>Course Code:</label>
+        <input id="att-course" type="text" placeholder="e.g. CSC264"/>
+        <button class="btn-primary" id="btn-submit-attendance" style="width:auto;padding:10px 22px">Save Attendance</button>
+      </div>
+      <div id="attendance-students-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LECTURER > REPORTS ═══════════════════════════════════════ -->
+<div id="page-lecturer-reports" class="dash-layout hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="bicon">🎓</div><div class="bname">Attendance<br>System</div></div>
+    <button class="nav-item" id="lnav-dashboard4">  <span class="ni">🏠</span><span>DASHBOARD</span></button>
+    <button class="nav-item" id="lnav-students4">   <span class="ni">👥</span><span>STUDENTS</span></button>
+    <button class="nav-item" id="lnav-attendance4"> <span class="ni">📋</span><span>ATTENDANCE</span></button>
+    <button class="nav-item active">                <span class="ni">📊</span><span>REPORTS</span></button>
+    <button class="nav-item" id="lnav-profile4">    <span class="ni">👤</span><span>PROFILE</span></button>
+    <button class="nav-item nav-logout btn-logout"> <span class="ni">🚪</span><span>LOGOUT</span></button>
+  </aside>
+  <div class="main-content">
+    <div class="topbar"><span>REPORTS</span><div class="user-ico">👤</div></div>
+    <div class="page-body">
+      <div class="section-title">ATTENDANCE REPORT</div>
+
+      <!-- Filter controls -->
+      <div class="report-filters">
+        <div class="filter-group">
+          <label>SELECT CLASS</label>
+          <select id="report-class-filter" class="filter-select">
+            <option value="">All Classes</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>FROM DATE</label>
+          <input id="report-date-from" type="date" class="filter-input"/>
+        </div>
+        <div class="filter-group">
+          <label>TO DATE</label>
+          <input id="report-date-to" type="date" class="filter-input"/>
+        </div>
+        <button class="btn-generate" id="btn-generate-report">GENERATE REPORT</button>
+      </div>
+
+      <!-- Report table (per-student summary) -->
+      <div class="table-wrap" id="report-table-wrap" style="display:none;">
+        <table id="report-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>NAME</th><th>TOTAL CLASSES</th>
+              <th>PRESENT</th><th>ABSENT</th><th>ATTENDANCE (%)</th>
+            </tr>
+          </thead>
+          <tbody id="reports-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Export buttons -->
+      <div class="export-btns" id="export-btns" style="display:none;">
+        <button class="btn-export" id="btn-export-pdf">⬇ EXPORT TO PDF</button>
+        <button class="btn-export btn-export-jpg" id="btn-export-jpg">⬇ EXPORT TO JPG</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LECTURER > PROFILE ═══════════════════════════════════════ -->
+<div id="page-lecturer-profile" class="dash-layout hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="bicon">🎓</div><div class="bname">Attendance<br>System</div></div>
+    <button class="nav-item" id="lnav-dashboard5">  <span class="ni">🏠</span><span>DASHBOARD</span></button>
+    <button class="nav-item" id="lnav-students5">   <span class="ni">👥</span><span>STUDENTS</span></button>
+    <button class="nav-item" id="lnav-attendance5"> <span class="ni">📋</span><span>ATTENDANCE</span></button>
+    <button class="nav-item" id="lnav-reports5">    <span class="ni">📊</span><span>REPORTS</span></button>
+    <button class="nav-item active">                <span class="ni">👤</span><span>PROFILE</span></button>
+    <button class="nav-item nav-logout btn-logout"> <span class="ni">🚪</span><span>LOGOUT</span></button>
+  </aside>
+  <div class="main-content">
+    <div class="topbar"><span>PROFILE</span><div class="user-ico">👤</div></div>
+    <div class="page-body">
+      <div class="profile-badge">Lecturer Profile</div>
+      <div class="profile-wrap">
+        <div class="profile-photo">
+          <div class="profile-avatar">👩‍🏫</div>
+          <button class="btn-change-photo">Change Profile</button>
+        </div>
+        <div class="profile-fields">
+          <div class="field-row"><label>Full Name</label>    <input id="lp-name"    type="text"/></div>
+          <div class="field-row"><label>Email</label>        <input id="lp-email"    type="email"    readonly style="opacity:.6"/></div>
+          <div class="field-row"><label>Staff ID</label>     <input id="lp-staffid"  type="text"     readonly style="opacity:.6"/></div>
+          <div class="field-row"><label>Phone Number</label> <input id="lp-phone"    type="text"     placeholder="019-XXXX-XXXX"/></div>
+          <div class="field-row"><label>New Password</label> <input id="lp-pass"     type="password" placeholder="Leave blank to keep"/></div>
+          <button class="btn-update" id="btn-update-lprofile">Update Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STUDENT DASHBOARD ════════════════════════════════════════ -->
+<div id="page-student-dashboard" class="dash-layout hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="bicon">🎓</div><div class="bname">Attendance<br>System</div></div>
+    <button class="nav-item active" id="snav-dashboard"><span class="ni">🏠</span><span>DASHBOARD</span></button>
+    <button class="nav-item" id="snav-profile">         <span class="ni">👤</span><span>PROFILE</span></button>
+    <button class="nav-item nav-logout btn-logout">     <span class="ni">🚪</span><span>LOGOUT</span></button>
+  </aside>
+  <div class="main-content">
+    <div class="topbar"><span>MY ATTENDANCE</span><span id="stu-welcome">WELCOME, STUDENT</span><div class="user-ico">👤</div></div>
+    <div class="page-body">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="sico">📚</div><div class="slabel">TOTAL COURSE</div><div class="svalue" id="stu-stat-courses">0</div></div>
+        <div class="stat-card"><div class="sico">📅</div><div class="slabel">PRESENT</div>      <div class="svalue" id="stu-stat-present">0</div></div>
+        <div class="stat-card"><div class="sico">📅</div><div class="slabel">ABSENT</div>       <div class="svalue" id="stu-stat-absent">0</div></div>
+        <div class="stat-card"><div class="sico">%</div> <div class="slabel">ATTENDANCE (%)</div><div class="svalue" id="stu-stat-pct">0%</div></div>
+      </div>
+      <div class="section-title">RECENT ATTENDANCE</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>DATE</th><th>CLASS</th><th>STATUS</th></tr></thead>
+          <tbody id="stu-att-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STUDENT > PROFILE ════════════════════════════════════════ -->
+<div id="page-student-profile" class="dash-layout hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="bicon">🎓</div><div class="bname">Attendance<br>System</div></div>
+    <button class="nav-item" id="snav-dashboard2"><span class="ni">🏠</span><span>DASHBOARD</span></button>
+    <button class="nav-item active">              <span class="ni">👤</span><span>PROFILE</span></button>
+    <button class="nav-item nav-logout btn-logout"><span class="ni">🚪</span><span>LOGOUT</span></button>
+  </aside>
+  <div class="main-content">
+    <div class="topbar"><span>PROFILE</span><div class="user-ico">👤</div></div>
+    <div class="page-body">
+      <div class="profile-badge">Student Profile</div>
+      <div class="profile-wrap">
+        <div class="profile-photo">
+          <div class="profile-avatar">🎓</div>
+          <button class="btn-change-photo">Change Profile</button>
+        </div>
+        <div class="profile-fields">
+          <div class="field-row"><label>Full Name</label>    <input id="sp-name"      type="text"/></div>
+          <div class="field-row"><label>Email</label>        <input id="sp-email"      type="email"    readonly style="opacity:.6"/></div>
+          <div class="field-row"><label>Student ID</label>   <input id="sp-studentid"  type="text"     readonly style="opacity:.6"/></div>
+          <div class="field-row"><label>Phone Number</label> <input id="sp-phone"      type="text"     placeholder="019-XXXX-XXXX"/></div>
+          <div class="field-row"><label>New Password</label> <input id="sp-pass"       type="password" placeholder="Leave blank to keep"/></div>
+          <button class="btn-update" id="btn-update-sprofile">Update Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADD STUDENT MODAL ════════════════════════════════════════ -->
+<div id="modal-add-student" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span id="modal-add-title">ADD NEW STUDENT</span>
+      <button class="modal-close" id="btn-close-modal">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="add-stu-uid"/>
+
+      <div class="input-group"><span>👤</span><input id="add-stu-name"  type="text"     placeholder="Full Name"/></div>
+      <div class="input-group"><span>✉️</span><input id="add-stu-email" type="email"    placeholder="Email"/></div>
+      <div class="input-group"><span>🪪</span><input id="add-stu-id"    type="text"     placeholder="Student ID"/></div>
+      <div class="input-group"><span>🔒</span><input id="add-stu-pass"  type="password" placeholder="Password"/></div>
+      <button class="btn-primary" id="btn-confirm-add-student">ADD STUDENT</button>
+    </div>
+  </div>
+</div>
+
+<!-- Load html2canvas and jsPDF from CDN for export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script type="module" src="javascript/app.js"></script>
+</body>
+</html>
